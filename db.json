@@ -1,0 +1,21 @@
+{
+  "users": {
+    "1503881377211355249": {
+      "saldo": 0,
+      "mensagens": 37,
+      "tempoCall": 0,
+      "joinTime": null
+    }
+  },
+  "shop": {
+    "vips": [],
+    "cargos": [
+      {
+        "nome": "Tracked",
+        "roleId": "1505577917042921632",
+        "preco": 1000,
+        "estoque": "infinito"
+      }
+    ]
+  }
+}
