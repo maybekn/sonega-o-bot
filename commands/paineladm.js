@@ -6,10 +6,11 @@ module.exports = {
     const ADMIN_ID = process.env.ADMIN_ID || "1503881377211355249";
     if (message.author.id !== ADMIN_ID) return;
 
+    // Atualizado com a cor #010101 (Preto puro)
     const embedPainel = new EmbedBuilder()
       .setTitle("⚙️ Painel Administrativo - Loja")
       .setDescription("Selecione uma das opções abaixo para gerenciar os produtos da loja.")
-      .setColor("#2b2d31");
+      .setColor("#010101");
 
     const menuPainel = new ActionRowBuilder().addComponents(
       new StringSelectMenuBuilder()

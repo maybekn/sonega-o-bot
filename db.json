@@ -2,7 +2,31 @@
   "users": {
     "1503881377211355249": {
       "saldo": 0,
-      "mensagens": 37,
+      "mensagens": 73,
+      "tempoCall": 0,
+      "joinTime": null
+    },
+    "1497726222661058692": {
+      "saldo": 0,
+      "mensagens": 1,
+      "tempoCall": 0,
+      "joinTime": null
+    },
+    "1452000823201632382": {
+      "saldo": 0,
+      "mensagens": 7,
+      "tempoCall": 0,
+      "joinTime": null
+    },
+    "1109225468479152240": {
+      "saldo": 0,
+      "mensagens": 4,
+      "tempoCall": 0,
+      "joinTime": null
+    },
+    "1496260922325598299": {
+      "saldo": 0,
+      "mensagens": 3,
       "tempoCall": 0,
       "joinTime": null
     }

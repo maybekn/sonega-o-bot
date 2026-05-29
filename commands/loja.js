@@ -7,14 +7,36 @@ module.exports = {
     if (message.author.id !== ADMIN_ID) return;
 
     const embedLoja = new EmbedBuilder()
-      .setTitle("🛒 LOJINHA SONEGAÇÃO")
-      .setDescription("Converta seu tempo em call ou suas mensagens enviadas em moedas para comprar VIPs ou Cargos exclusivos em nosso servidor!")
-      .setColor("#2b2d31");
+      .setColor('#010101')
+      .setDescription(`
+# <:loja:1509971323827392573> Lojinha - gg/apego!
+# Converta suas mensagens no chat ou seu tempo em call e adquira vantagens exclusivas!
+
+> # ***VIPS***
+> ***Compre vips especiais para ter vantagens unicas e um destaque extremamente chamativo no seu perfil!***
+
+> # ***Cargos***
+> ***Compre cargos para ter destaque no seu perfil! (Pessoas com qualquer VIP pode criar e vender um cargo personalizado!)***
+      `.trim());
 
     const botoes = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId('painel_comprar').setLabel('Comprar Algo').setStyle(ButtonStyle.Secondary).setEmoji('🛒'),
-      new ButtonBuilder().setCustomId('painel_converter').setLabel('Converter').setStyle(ButtonStyle.Secondary).setEmoji('🔄'),
-      new ButtonBuilder().setCustomId('painel_saldo').setLabel('Meu Saldo').setStyle(ButtonStyle.Secondary).setEmoji('💳')
+      new ButtonBuilder()
+        .setCustomId('painel_comprar')
+        .setLabel('Buy')
+        .setStyle(ButtonStyle.Secondary)
+        .setEmoji('<:icon7:1505565153779912884>'),
+        
+      new ButtonBuilder()
+        .setCustomId('painel_converter')
+        .setLabel('Converter')
+        .setStyle(ButtonStyle.Secondary)
+        .setEmoji('<:icon9:1506486580917833751>'),
+        
+      new ButtonBuilder()
+        .setCustomId('painel_saldo')
+        .setLabel('Saldo')
+        .setStyle(ButtonStyle.Secondary)
+        .setEmoji('<:loja:1509971323827392573>')
     );
 
     await message.channel.send({ embeds: [embedLoja], components: [botoes] });

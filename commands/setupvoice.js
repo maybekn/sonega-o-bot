@@ -4,23 +4,18 @@ module.exports = {
   name: 'setupvoice',
   async execute(message) {
     const ADMIN_ID = process.env.ADMIN_ID || "1503881377211355249";
-    
-    if (message.author.id !== ADMIN_ID) {
-      return message.reply('❌ Você não tem permissão para usar este comando.');
-    }
+    if (message.author.id !== ADMIN_ID) return;
 
     const guild = message.guild;
 
     try {
-      // 1. Cria a Categoria do Voice Master
       const categoria = await guild.channels.create({
-        name: '🎙️ Voice Master',
+        name: '／',
         type: ChannelType.GuildCategory,
       });
 
-      // 2. Cria o canal de texto "interface"
       const canalInterface = await guild.channels.create({
-        name: 'interface',
+        name: '／int',
         type: ChannelType.GuildText,
         parent: categoria.id,
         permissionOverwrites: [
@@ -32,60 +27,52 @@ module.exports = {
         ]
       });
 
-      // 3. Cria o canal de voz "Crie sua call"
       await guild.channels.create({
-        name: '➕ Crie sua call',
+        name: 'crie',
         type: ChannelType.GuildVoice,
         parent: categoria.id,
       });
 
-      // 4. Monta o Embed da Interface com a cor #2b2d31
       const embedVoice = new EmbedBuilder()
-        .setTitle("VoiceMaster Interface")
-        .setDescription("Configure seu canal de voz para que ele fique da forma que você deseja!")
-        .setColor("#2b2d31")
-        .addFields({
-          name: "Botoes para usar:",
-          value: `
-🔒 — **Trancar** o canal de voz
-🔓 — **Destrancar** o canal de voz
-👻 — **Ocultar** o canal de voz (Invisível)
-👁️ — **Revelar** o canal de voz (Visível)
-👑 — **Reivindicar** a posse do canal de voz
-📋 — **Ver informações** do canal de voz
-➕ — **Aumentar** o limite de usuários
-➖ — **Diminuir** o limite de usuários
-📝 — **Renomear** o canal de voz
-🗑️ — **Deletar** o canal de voz
-          `
-        });
+        .setColor('#010101')
+        .setDescription(`
+# ***VoiceMaster - gg/apego***
 
-      // 5. Organiza as duas fileiras de botões do painel
+***Botoes para usar:***
+<:trancado:1509968883853955255> — ***Trancar o canal de voz***
+<:destrancado:1509968930192621711> — ***Destrancar o canal de voz***
+<:sem_ver:1509968795018723418> — ***Ocultar o canal de voz (Invisível)***
+<:vendo:1509968841927819485> — ***Revelar o canal de voz (Visível)***
+<:coroa:1509969711520026744> — ***Reivindicar a posse do canal de voz***
+<:folha:1509969404148973719> — ***Ver informações do canal de voz***
+<:mais:1509968969769947288> — ***Aumentar o limite de usuários***
+<:icon15:1509647273426948228> — ***Diminuir o limite de usuários***
+<:renomear:1509969159738494976> — ***Renomear o canal de voz***
+<:lixeira:1509969753601605662> — ***Deletar o canal de voz***
+        `.trim());
+
+      // Organizados em fileiras de no máximo 5 botões por linha
       const fileira1 = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId('vm_lock').setEmoji('🔒').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_unlock').setEmoji('🔓').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_ghost').setEmoji('👻').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_reveal').setEmoji('👁️').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_claim').setEmoji('👑').setStyle(ButtonStyle.Secondary)
+        new ButtonBuilder().setCustomId('vm_lock').setEmoji('<:trancado:1509968883853955255>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_unlock').setEmoji('<:destrancado:1509968930192621711>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_ghost').setEmoji('<:sem_ver:1509968795018723418>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_reveal').setEmoji('<:vendo:1509968841927819485>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_claim').setEmoji('<:coroa:1509969711520026744>').setStyle(ButtonStyle.Secondary)
       );
 
       const fileira2 = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId('vm_info').setEmoji('📋').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_mais').setEmoji('➕').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_menos').setEmoji('➖').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_rename').setEmoji('📝').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_delete').setEmoji('🗑️').setStyle(ButtonStyle.Secondary)
+        new ButtonBuilder().setCustomId('vm_info').setEmoji('<:folha:1509969404148973719>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_mais').setEmoji('<:mais:1509968969769947288>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_menos').setEmoji('<:icon15:1509647273426948228>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_rename').setEmoji('<:renomear:1509969159738494976>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_delete').setEmoji('<:lixeira:1509969753601605662>').setStyle(ButtonStyle.Secondary)
       );
 
       await canalInterface.send({ embeds: [embedVoice], components: [fileira1, fileira2] });
-
       try { await message.delete(); } catch (e) {}
-
-      return message.channel.send(`✅ **Sistema Voice Master configurado com sucesso!**`);
 
     } catch (error) {
       console.error(error);
-      return message.reply('❌ Ocorreu um erro ao criar a estrutura do Voice Master. Verifique se possuo a permissão de "Gerenciar Canais".');
     }
   }
 };
