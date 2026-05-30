@@ -5,9 +5,10 @@ module.exports = {
   async execute(message, client) {
     if (message.author.bot || !message.guild) return;
 
-    // Ganho de mensagens por chat (Garante que a propriedade exista antes de somar)
+    // Salva o ID do usuário se for novo, soma +1 mensagem e atualiza o visto por último
     User.update(message.author.id, (userData) => {
       userData.mensagens = (userData.mensagens || 0) + 1;
+      userData.lastMessageAt = Date.now(); // Registra que ele mandou mensagem ativa agora
     });
 
     if (!message.content.startsWith('!')) return;

@@ -39,33 +39,32 @@ module.exports = {
 # ***VoiceMaster - gg/apego***
 
 ***Botoes para usar:***
-<:trancado:1509968883853955255> — ***Trancar o canal de voz***
-<:destrancado:1509968930192621711> — ***Destrancar o canal de voz***
-<:sem_ver:1509968795018723418> — ***Ocultar o canal de voz (Invisível)***
-<:vendo:1509968841927819485> — ***Revelar o canal de voz (Visível)***
-<:coroa:1509969711520026744> — ***Reivindicar a posse do canal de voz***
-<:folha:1509969404148973719> — ***Ver informações do canal de voz***
-<:mais:1509968969769947288> — ***Aumentar o limite de usuários***
-<:icon15:1509647273426948228> — ***Diminuir o limite de usuários***
-<:renomear:1509969159738494976> — ***Renomear o canal de voz***
-<:lixeira:1509969753601605662> — ***Deletar o canal de voz***
+<:icon3:1510071071942905877> — ***Trancar o canal de voz***
+<:icon4:1510071109498962032> — ***Destrancar o canal de voz***
+<:icon1:1510071007225057330> — ***Ocultar o canal de voz (Invisível)***
+<:icon2:1510071038824812556> — ***Revelar o canal de voz (Visível)***
+<:icon9:1510071409421058158> — ***Reivindicar a posse do canal de voz***
+<:icon8:1510071378710106193> — ***Ver informações do canal de voz***
+<:icon5:1510071298758541423> — ***Aumentar o limite de usuários***
+<:icon6:1510071322368020621> — ***Diminuir o limite de usuários***
+<:icon7:1510071358992683018> — ***Renomear o canal de voz***
+<:icon10:1510071447295365260> — ***Deletar o canal de voz***
         `.trim());
 
-      // Organizados em fileiras de no máximo 5 botões por linha
       const fileira1 = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId('vm_lock').setEmoji('<:trancado:1509968883853955255>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_unlock').setEmoji('<:destrancado:1509968930192621711>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_ghost').setEmoji('<:sem_ver:1509968795018723418>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_reveal').setEmoji('<:vendo:1509968841927819485>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_claim').setEmoji('<:coroa:1509969711520026744>').setStyle(ButtonStyle.Secondary)
+        new ButtonBuilder().setCustomId('vm_lock').setEmoji('<:icon3:1510071071942905877>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_unlock').setEmoji('<:icon4:1510071109498962032>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_ghost').setEmoji('<:icon1:1510071007225057330>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_reveal').setEmoji('<:icon2:1510071038824812556>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_claim').setEmoji('<:icon9:1510071409421058158>').setStyle(ButtonStyle.Secondary)
       );
 
       const fileira2 = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId('vm_info').setEmoji('<:folha:1509969404148973719>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_mais').setEmoji('<:mais:1509968969769947288>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_menos').setEmoji('<:icon15:1509647273426948228>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_rename').setEmoji('<:renomear:1509969159738494976>').setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId('vm_delete').setEmoji('<:lixeira:1509969753601605662>').setStyle(ButtonStyle.Secondary)
+        new ButtonBuilder().setCustomId('vm_info').setEmoji('<:icon8:1510071378710106193>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_mais').setEmoji('<:icon5:1510071298758541423>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_menos').setEmoji('<:icon6:1510071322368020621>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_rename').setEmoji('<:icon7:1510071358992683018>').setStyle(ButtonStyle.Secondary),
+        new ButtonBuilder().setCustomId('vm_delete').setEmoji('<:icon10:1510071447295365260>').setStyle(ButtonStyle.Secondary)
       );
 
       await canalInterface.send({ embeds: [embedVoice], components: [fileira1, fileira2] });
